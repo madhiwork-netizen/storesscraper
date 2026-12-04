@@ -18,11 +18,13 @@ spec = {
   "kicker": "نبض السوق",
   "title": "رصدنا <em>36 متجــر</em> جديد",      # one <em> word (mint + kashida)
   "sub": "الأنشطة الأكثر رصد في 26 نوفمبر",    # optional
+  "title_size": 70,      # optional headline size in px (default 78 on X, 82 on reels); only for long fixed headlines
   "body": {"type": "hbars", "rows": [["الأزياء والعبايات", 7], ...], "suffix": "", "highlight": [0]}
         | {"type": "vbars", "rows": [["سبتمبر", 120], ...], "highlight": [2]}
-        | {"type": "bignum", "value": 36, "prefix": "", "suffix": "", "label": "...", "note": "..."}
+        | {"type": "bignum", "value": 36, "prefix": "", "suffix": "", "label": "...", "note": "...", "size": 250}   # size optional (px, default 300)
         | {"type": "cards", "items": [["1,420", "متجر منذ أكتوبر"], ...]},
   "note": "سطر تفسير يظهر بمؤثر كتابي",            # optional
+  "cta": {"text": "مقدم خدمات للمتاجر؟ اطلب القائمة...", "email": "mrqabco@gmail.com"},  # optional call-to-action box (after the note)
   "source": "رصد مرقاب لـ36 متجر جديد · 26 نوفمبر 2026",
   "duration": 16          # optional; default = last motion + 1s
 }
@@ -83,6 +85,9 @@ h1 em{font-style:normal;color:#5FD3BF;display:inline-block}
 .big{font-family:'SG';font-weight:700;font-size:300px;line-height:1;color:#5FD3BF;direction:ltr;text-align:right}
 .bigl{font-weight:700;font-size:40px;margin-top:20px;line-height:1.4}
 .bign{font-weight:500;font-size:30px;color:#9A8FB5;margin-top:12px}
+.cta{margin-top:40px;background:#150A24;border:3px solid #5FD3BF;border-radius:28px;padding:30px 40px 32px;display:flex;flex-direction:column;gap:14px}
+.cta .ct{font-weight:700;font-size:34px;line-height:1.5;color:#F2EEFF}
+.cta .cm{font-family:'SG';font-weight:700;font-size:46px;color:#5FD3BF;direction:ltr;text-align:right}
 .cards{display:flex;flex-direction:column;gap:22px}
 .card{background:#150A24;border:2px solid #2A1B45;border-radius:24px;padding:30px 40px;display:flex;align-items:center;gap:30px}
 .card .cn{font-family:'SG';font-weight:700;font-size:56px;color:#F2EEFF;direction:ltr;min-width:240px;text-align:right}
@@ -121,10 +126,15 @@ window.render=function(t){
   if(lead && t>L.glow){const s=.5+.5*Math.sin((t-L.glow)*2.0); lead.style.filter=`drop-shadow(0 0 ${8+14*s}px rgba(95,211,191,.45))`;}
   const note=document.querySelector('.note'); if(note){const c=cl((t-L.note[0])/(L.note[1]-L.note[0]));
     note.style.clipPath=`inset(0 0 0 ${100-100*c}%)`; note.style.opacity=c>0?1:0;}
+  const cta=document.querySelector('.cta'); if(cta){const q=seg(t,L.cta[0],L.cta[1]); set(cta,q,(1-q)*24,.96+.04*q);
+    cta.querySelectorAll('.k').forEach((c,i)=>{const a=L.ctaAt[i], v=cl((t-a)/L.cFade);
+      c.style.color=c.closest('.cm')?`rgba(95,211,191,${v})`:`rgba(242,238,255,${v})`;});
+    const s=t>L.cta[2]? .5+.5*Math.sin((t-L.cta[2])*2.0):0; cta.style.boxShadow=`0 0 ${10+22*s}px rgba(95,211,191,${.35*q*(t>L.cta[2]?1:0)})`;}
   p=seg(t,L.foot[0],L.foot[1]); set(document.querySelector('.foot'),p,(1-p)*14);
   const tag=document.querySelector('.tag b'); if(tag) tag.style.textShadow=`0 0 ${10+10*Math.abs(Math.sin(t*1.7))}px rgba(95,211,191,.5)`;
   if(fin){document.querySelectorAll('*').forEach(e=>{e.style.filter='';});
     document.querySelectorAll('h1 em,.tag b').forEach(e=>e.style.textShadow='');
+    const cf=document.querySelector('.cta'); if(cf){cf.style.boxShadow=''; cf.querySelectorAll('.k').forEach(c=>c.style.color='');}
     document.querySelectorAll('h1 .c').forEach(c=>c.style.color='');}
 };
 """
@@ -167,6 +177,15 @@ def type_schedule(t, start=.1, fast=.05, calm=.072, nfast=3, seed=11):
             x += (fast * 1.2) if w < nfast - 1 else (.13 if w == nfast - 1 else .1)
     return ct, ev
 
+def cta_chars(txt):
+    """Typed characters of a CTA line (combining marks stay with their base letter); spaces are their own items."""
+    import unicodedata
+    cs = []
+    for ch in txt:
+        if cs and unicodedata.combining(ch) and cs[-1] != " ": cs[-1] += ch
+        else: cs.append(ch)
+    return cs
+
 def timeline(spec):
     """Shared timing for animation (JS) and typing sound (audio).
     Headline: first word pops in fast, the rest types in calmly; a pause (the cover lives in it); subtitle; chart rows
@@ -195,6 +214,7 @@ def timeline(spec):
     lo, hi = {"vbars": (.7, 1.8), "cards": (1.0, 2.4), "bignum": (1.0, 2.6)}.get(ty, (.9, 2.2))
     if ty == "bignum":   # the count first, then label, then the small note line
         stag = min(hi, max(lo, (TARGET - tail - b0 - L["rin"] - L["cnt"] - .3 - L["rin"]) / max(1, n - 1))) if n > 1 else 0
+        if spec.get("cta") and n > 1: stag = L["rin"] + .15      # with a CTA: each line comes right after the one before
         L["rowAt"] = [round(b0, 3)] + [round(b0 + L["rin"] + L["cnt"] + .3 + k * stag, 3) for k in range(n - 1)]
         L["rowsEnd"] = round(max(b0 + L["rin"] * .6 + L["cnt"], L["rowAt"][-1] + L["rin"]), 3)
     else:
@@ -205,8 +225,23 @@ def timeline(spec):
     L["foot"] = [round(L["rowsEnd"] + .2, 3), round(L["rowsEnd"] + .8, 3)]
     L["note"] = [round(L["rowsEnd"] + .4, 3), round(L["rowsEnd"] + .4 + noteDur, 3)] if hasNote else [0, 0]
     L["glow"] = L["rowsEnd"]
+    L["ctaAt"] = []
+    if spec.get("cta"):   # CTA box: appears right after the note (or the rows); its text and the email are TYPED letter by letter
+        import random
+        c0 = (L["note"][1] + .1) if hasNote else (L["rowsEnd"] + .1)
+        rnd = random.Random(23); x = c0 + .35
+        for line, dt in ((spec["cta"]["text"], .055), (spec["cta"]["email"], .05)):
+            for ch in cta_chars(line):
+                if ch == " ":
+                    L["keys"].append((round(x, 3), "space")); x += .09; continue
+                L["ctaAt"].append(round(x, 3)); L["keys"].append((round(x, 3), "key"))
+                x += dt * rnd.uniform(.82, 1.18) + (.12 if ch in PUNCT else 0)
+            x += .25
+        L["cta"] = [round(c0, 3), round(c0 + .35, 3), round(x - .25, 3)]
+        L["foot"] = [round(min(L["foot"][0], c0), 3), round(min(L["foot"][1], c0 + .6), 3)]
+    else: L["cta"] = [0, 0, 0]
     L["hasSub"] = hasSub; L["hasNote"] = hasNote
-    L["last"] = round(max(L["foot"][1], L["note"][1]), 3)
+    L["last"] = round(max(L["foot"][1], L["note"][1], L["cta"][2]), 3)
     L["vals"] = [r[1] for r in b.get("rows", [])] if ty in ("hbars", "vbars") else ([b["value"]] if ty == "bignum" else [])
     return L
 
@@ -341,7 +376,8 @@ def body_html(b):
         return f'<div class="vwrap">{"".join(cols)}</div>'
     if t == "bignum":
         dec = b.get("dec", 0); k = 1
-        out = (f'<div class="big" data-in data-i="0" data-count="{b["value"]}" data-dec="{dec}" '
+        sz = f' style="font-size:{int(b["size"])}px"' if b.get("size") else ""
+        out = (f'<div class="big"{sz} data-in data-i="0" data-count="{b["value"]}" data-dec="{dec}" '
                f'data-pre="{b.get("prefix","")}" data-suf="{b.get("suffix","")}">0</div>')
         if b.get("label"): out += f'<div class="bigl" data-in data-i="{k}">{b["label"]}</div>'; k += 1
         if b.get("note"): out += f'<div class="bign" data-in data-i="{k}">{b["note"]}</div>'
@@ -355,10 +391,14 @@ def body_html(b):
 def page(spec, ratio, brand):
     h = 1350 if ratio == "45" else 1920
     pad = "84px 90px 70px" if ratio == "45" else "310px 150px 430px 80px"
-    css = CSS.replace("B/", brand + "/").replace("HPX", f"{h}px").replace("PAD", pad).replace("H1PX", "78px" if ratio == "45" else "82px")
+    css = CSS.replace("B/", brand + "/").replace("HPX", f"{h}px").replace("PAD", pad).replace("H1PX", f'{int(spec["title_size"])}px' if spec.get("title_size") else ("78px" if ratio == "45" else "82px"))
     deco = '<div class="glow"></div><div class="eye"></div>' if ratio == "916" else ""
     sub = f'<p class="sub">{spec["sub"]}</p>' if spec.get("sub") else ""
     note = f'<p class="note">{spec["note"]}</p>' if spec.get("note") else ""
+    c = spec.get("cta")
+    if c:
+        sp = lambda t: "".join(" " if ch == " " else f'<span class="k">{H.escape(ch)}</span>' for ch in cta_chars(t))
+        note += f'<div class="cta"><div class="ct">{sp(c["text"])}</div><div class="cm">{sp(c["email"])}</div></div>'
     return f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>{css}</style></head><body>{deco}
 <div class="post"><div class="top"><div class="brand"><img src="{brand}/eye.png"><span>مرقاب</span></div><div class="handle">@mrqabco</div></div>
 <div class="kicker"><i></i>{spec["kicker"]}</div><h1>{title_html(spec["title"])}</h1>{sub}
