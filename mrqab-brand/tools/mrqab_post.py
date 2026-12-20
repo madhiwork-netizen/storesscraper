@@ -22,7 +22,14 @@ spec = {
   "body": {"type": "hbars", "rows": [["الأزياء والعبايات", 7], ...], "suffix": "", "highlight": [0]}
         | {"type": "vbars", "rows": [["سبتمبر", 120], ...], "highlight": [2]}
         | {"type": "bignum", "value": 36, "prefix": "", "suffix": "", "label": "...", "note": "...", "size": 250}   # size optional (px, default 300)
-        | {"type": "cards", "items": [["1,420", "متجر منذ أكتوبر"], ...]},
+        | {"type": "cards", "items": [["1,420", "متجر منذ أكتوبر"], ...]}
+        # six shapes approved by the owner on 2026-12-20:
+        | {"type": "funnel", "rows": [["فحصناها", 1264], ["موثّقة بسجل تجاري", 348], ...], "highlight": [3]}   # 3-5 steps, never increasing; default highlight = last; widths are true to scale
+        | {"type": "dots", "value": 9, "label": "بس من كل <span class=\"num\">100</span> متجر ..."}             # whole number 1-99 out of 100 dots; write "بالتقريب" in source if rounded
+        | {"type": "split", "items": [{"name": "سلة", "value": 10.2, "suffix": "%", "text": "..."}, {...}], "highlight": 0}   # exactly two sides
+        | {"type": "calendar", "rows": [["2026-12-04", 97], ...], "highlight": ["2026-12-08"]}              # consecutive days, max 5 calendar weeks (Sun-Sat); default highlight = max
+        | {"type": "trend", "rows": [["8", 28], ["9", 28], ...], "suffix": "%"}                              # 4-12 points, oldest first (drawn right to left); high = mint, low = lavender
+        | {"type": "myth", "myth": "الانطباع الشائع", "value": 97, "suffix": "%", "fact": "الواقع بالأرقام"},   # one-line myth; optional "myth_head" / "fact_head"
   "note": "سطر تفسير يظهر بمؤثر كتابي",            # optional
   "cta": {"text": "مقدم خدمات للمتاجر؟ اطلب القائمة...", "email": "mrqabco@gmail.com"},  # optional call-to-action box (after the note)
   "source": "رصد مرقاب لـ36 متجر جديد · 26 نوفمبر 2026",
@@ -93,6 +100,41 @@ h1 em{font-style:normal;color:#5FD3BF;display:inline-block}
 .card .cn{font-family:'SG';font-weight:700;font-size:56px;color:#F2EEFF;direction:ltr;min-width:240px;text-align:right}
 .card:first-child .cn{color:#5FD3BF}
 .card .cd{font-weight:500;font-size:27px;color:#9A8FB5;line-height:1.5}
+.fn{display:flex;flex-direction:column;gap:12px}
+.fr{display:flex;align-items:center;gap:26px}
+.fr .t{width:270px;font-weight:700;font-size:31px;line-height:1.5}
+.fr .z{flex:1;display:flex;justify-content:center;align-items:center;gap:18px}
+.fr .fs{border-radius:22px;background:#7B45DA;display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:6px}
+.fr .fv{font-family:'SG';font-weight:700;font-size:46px;direction:ltr}
+.fr.hl .fs{background:#5FD3BF}.fr.hl .fs .fv{color:#0D0118}.fr.hl .z>.fv{color:#5FD3BF}
+.dw{display:flex;align-items:center;gap:52px}
+.dg{display:grid;grid-template-columns:repeat(10,1fr);gap:13px;width:540px;flex:none}
+.dg i{aspect-ratio:1;border-radius:50%;background:#2C1A4F;display:block}
+.dg i u{display:block;width:100%;height:100%;border-radius:50%;background:#5FD3BF;box-shadow:0 0 18px rgba(95,211,191,.5)}
+.dt .dn{font-family:'SG';font-weight:700;font-size:170px;line-height:1;color:#5FD3BF;direction:ltr;text-align:right}
+.dt .dl{font-weight:700;font-size:35px;line-height:1.5;margin-top:14px}
+.sp{display:flex;gap:24px;height:600px}
+.sd{flex:1;min-width:0;border-radius:32px;padding:44px 40px;display:flex;flex-direction:column;justify-content:space-between;background:#150A24;border:2px solid #2A1B45}
+.sd .p{font-weight:900;font-size:60px;line-height:1.3;font-feature-settings:'salt','ss04'}
+.sd .q{font-family:'SG';font-weight:700;font-size:112px;line-height:1;direction:ltr;text-align:right;white-space:nowrap}
+.sd .m{font-weight:500;font-size:29px;line-height:1.5;margin-top:16px;color:#C9B0FF}
+.sd.hl{background:#5FD3BF;border-color:#5FD3BF;color:#0D0118}.sd.hl .m{color:#0D0118}
+.cl{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.cl .wd{font-weight:500;font-size:24px;color:#9A8FB5;text-align:center;padding-bottom:4px}
+.cl .d{border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.cl .d small{font-family:'SG';font-weight:500;font-size:24px;line-height:1.1;opacity:.75}
+.cl .d b{font-family:'SG';font-size:40px;line-height:1.2;text-align:center}
+.cl .d.e{background:#130821}.cl .d.hl{background:#5FD3BF;color:#0D0118}
+.tr{position:relative;direction:ltr}
+.tr svg{width:100%;display:block;overflow:visible}.tr svg+svg{position:absolute;inset:0}
+.mf{display:flex;flex-direction:column;gap:26px}
+.mf>div{border-radius:30px;padding:26px 36px}
+.mf .h{font-weight:700;font-size:30px;margin-bottom:12px}
+.my{border:3px dashed #4A3278}.my .h{color:#C9B0FF}
+.my p{font-weight:700;font-size:34px;line-height:1.5;color:#9A8FB5;text-decoration:line-through;text-decoration-color:#7B45DA;text-decoration-thickness:4px}
+.fa{background:#150A24;border:3px solid #5FD3BF}.fa .h{color:#5FD3BF}
+.fa .g{font-family:'SG';font-weight:700;font-size:150px;line-height:1;color:#5FD3BF;direction:ltr;text-align:right}
+.fa p{font-weight:700;font-size:32px;line-height:1.5;margin-top:14px}
 """
 
 JS = r"""
@@ -122,7 +164,11 @@ window.render=function(t){
     const q=sseg(t,a,a+L.cnt); el.textContent=(el.dataset.pre||'')+fmt(v*q,d)+(el.dataset.suf||'');});
   document.querySelectorAll('[data-grow]').forEach(el=>{const a=at(+el.dataset.i||0)+L.rin*.6, q=sseg(t,a,a+L.cnt);
     el.style[el.dataset.axis||'width']=(+el.dataset.grow*q)+'%';});
-  const lead=document.querySelector('.hrow.hl .fil, .vcol.hl .bar, .big, .card:first-child');
+  document.querySelectorAll('[data-lit]').forEach(el=>{const a=at(0)+L.rin*.6+L.cnt*(+el.dataset.lit); const q=seg(t,a,a+.3); el.style.opacity=q; el.style.transform=`scale(${.4+.6*q})`;});
+  document.querySelectorAll('[data-draw]').forEach(el=>{const r=L.rowAt, p=cl((t-r[0]-.1)/(r[r.length-1]-r[0]||1)), f=t>=r[0]?(62+(+el.dataset.draw)*p)/900:0;
+    el.style.clipPath=`inset(-80px -80px -80px ${100-100*f}%)`;});
+  document.querySelectorAll('[data-strike]').forEach(el=>{const a=at(1)-.5; el.style.textDecorationColor=`rgba(123,69,218,${seg(t,a,a+.4)})`;});
+  const lead=document.querySelector('.hrow.hl .fil, .vcol.hl .bar, .big, .card:first-child, .fr.hl .fs, .dn, .sd.hl, .cl .d.hl, .fa .g');
   if(lead && t>L.glow){const s=.5+.5*Math.sin((t-L.glow)*2.0); lead.style.filter=`drop-shadow(0 0 ${8+14*s}px rgba(95,211,191,.45))`;}
   const note=document.querySelector('.note'); if(note){const c=cl((t-L.note[0])/(L.note[1]-L.note[0]));
     note.style.clipPath=`inset(0 0 0 ${100-100*c}%)`; note.style.opacity=c>0?1:0;}
@@ -195,6 +241,8 @@ def timeline(spec):
     nw = len(title_tokens(spec["title"]))
     b = spec["body"]; ty = b["type"]
     if ty == "bignum": n = 1 + bool(b.get("label")) + bool(b.get("note"))
+    elif ty == "dots": n = 2                                                      # count + dots, then the label
+    elif ty == "myth": n = 3                                                      # myth, fact number, fact line
     else: n = len(b.get("rows", b.get("items", [1])))
     L = {"top": [0.0, .25], "kick": [0.0, .25], "cFade": .05}
     L["cAt"], L["keys"] = type_schedule(spec["title"])
@@ -207,11 +255,12 @@ def timeline(spec):
     L["sub"] = [L["tEnd"] + gap, L["tEnd"] + gap + .6]
     b0 = (L["sub"][1] + .35) if hasSub else (L["tEnd"] + gap)
     L["rin"] = .4                                                                # row entrance
-    L["cnt"] = {"bignum": 2.8, "cards": .5, "vbars": 1.2}.get(ty, 1.3)          # growth / count duration
+    L["cnt"] = {"bignum": 2.8, "cards": .5, "vbars": 1.2, "dots": 2.8, "split": 2.6, "calendar": .8, "trend": .3, "myth": 2.0}.get(ty, 1.3)          # growth / count duration
     noteDur = 1.8 if hasNote else 0
     tail = (.4 + noteDur) if hasNote else .8                                     # after rowsEnd
     budget = TARGET - tail - b0 - L["cnt"] - L["rin"] * .6
-    lo, hi = {"vbars": (.7, 1.8), "cards": (1.0, 2.4), "bignum": (1.0, 2.6)}.get(ty, (.9, 2.2))
+    lo, hi = {"vbars": (.7, 1.8), "cards": (1.0, 2.4), "bignum": (1.0, 2.6),
+              "funnel": (1.3, 2.2), "dots": (3.3, 3.6), "split": (2.4, 3.2), "calendar": (.12, .6), "trend": (.4, 1.2), "myth": (2.3, 2.8)}.get(ty, (.9, 2.2))
     if ty == "bignum":   # the count first, then label, then the small note line
         stag = min(hi, max(lo, (TARGET - tail - b0 - L["rin"] - L["cnt"] - .3 - L["rin"]) / max(1, n - 1))) if n > 1 else 0
         if spec.get("cta") and n > 1: stag = L["rin"] + .15      # with a CTA: each line comes right after the one before
@@ -242,7 +291,8 @@ def timeline(spec):
     else: L["cta"] = [0, 0, 0]
     L["hasSub"] = hasSub; L["hasNote"] = hasNote
     L["last"] = round(max(L["foot"][1], L["note"][1], L["cta"][2]), 3)
-    L["vals"] = [r[1] for r in b.get("rows", [])] if ty in ("hbars", "vbars") else ([b["value"]] if ty == "bignum" else [])
+    L["vals"] = [r[1] for r in b.get("rows", [])] if ty in ("hbars", "vbars", "funnel") else \
+                ([b["value"]] if ty in ("bignum", "dots") else [x["value"] for x in b["items"]] if ty == "split" else [0, b["value"]] if ty == "myth" else [])
     return L
 
 def duration(spec, L=None):
@@ -291,7 +341,8 @@ def typing_audio(L, D, path, sr=44100, seed=7):
     if L["hasSub"]: burst(L["sub"][0], L["sub"][1] - .05, 20, .55)
     for k in range(L["n"]):
         a = L["rowAt"][k]; burst(a, a + .16, 22, .65)                    # a row arrives
-        counted = (L["type"] in ("hbars", "vbars") and k < len(L["vals"])) or (L["type"] == "bignum" and k == 0)
+        counted = (L["type"] in ("hbars", "vbars", "funnel", "split") and k < len(L["vals"])) or \
+                  (L["type"] in ("bignum", "dots") and k == 0) or (L["type"] == "myth" and k == 1)
         if counted:
             v = L["vals"][k]; steps = min(14, max(4, int(abs(v)))); c0 = a + L["rin"] * .6
             for j in range(steps):                                    # ticks follow the eased count
@@ -386,6 +437,69 @@ def body_html(b):
         return '<div class="cards">' + "".join(
             f'<div class="card" data-in data-i="{i}"><div class="cn">{H.escape(n)}</div><div class="cd">{d}</div></div>'
             for i, (n, d) in enumerate(b["items"])) + '</div>'
+    num = lambda v: 0 if v == int(v) else 1                              # decimals to show
+    if t == "funnel":
+        R = b["rows"]; vs = [v for _, v in R]; n = len(R)
+        if not 3 <= n <= 5 or any(y > x for x, y in zip(vs, vs[1:])): raise ValueError("funnel: 3-5 steps, never increasing")
+        hl = set(b.get("highlight", [n - 1])); h = min(132, (640 - 12 * (n - 1)) // n)
+        shade = ["#3A2366", "#53309A", "#6A3BBE", "#7B45DA", "#7B45DA"]; out = []
+        for i, (l, v) in enumerate(R):
+            w = 100 * v / vs[0]; fits = 554 * w / 100 >= len(f"{v:,}") * 27 + 6   # the number sits beside a bar too narrow for it
+            val = f'<span class="fv" data-count="{v}" data-i="{i}">0</span>'
+            bg = "" if i in hl else f";background:{shade[i if n < 5 or i < 4 else 3]}"
+            out.append(f'<div class="fr{" hl" if i in hl else ""}" data-in data-i="{i}"><div class="t">{H.escape(l)}</div><div class="z">'
+                       f'<div class="fs" style="height:{h}px{bg}" data-grow="{w:.2f}" data-i="{i}">{val if fits else ""}</div>{"" if fits else val}</div></div>')
+        return f'<div class="fn">{"".join(out)}</div>'
+    if t == "dots":
+        v = b["value"]
+        if v != int(v) or not 1 <= v <= 99: raise ValueError("dots: whole number 1-99 out of 100")
+        v = int(v)
+        return ('<div class="dw"><div class="dg" data-in data-i="0">' + "".join(f'<i>{f"<u data-lit={i / v:.3f}></u>" if i < v else ""}</i>' for i in range(100)) +
+                f'</div><div class="dt"><div class="dn" data-in data-count="{v}" data-i="0">0</div><div class="dl" data-in data-i="1">{b["label"]}</div></div></div>')
+    if t == "split":
+        if len(b["items"]) != 2: raise ValueError("split: exactly two sides")
+        return '<div class="sp">' + "".join(
+            f'<div class="sd{" hl" if i == b.get("highlight", 0) else ""}" data-in data-i="{i}"><div class="p">{H.escape(x["name"])}</div><div>'
+            f'<div class="q" data-count="{x["value"]}" data-dec="{num(x["value"])}" data-suf="{x.get("suffix", "")}" data-i="{i}">0</div>'
+            f'<div class="m">{x.get("text", "")}</div></div></div>' for i, x in enumerate(b["items"])) + '</div>'
+    if t == "calendar":
+        import datetime as dt
+        R = [(dt.date.fromisoformat(d), v) for d, v in b["rows"]]
+        if any((y[0] - x[0]).days != 1 for x, y in zip(R, R[1:])): raise ValueError("calendar: days must be consecutive (use 0 for an empty day)")
+        lead = (R[0][0].weekday() + 1) % 7; weeks = -(-(lead + len(R)) // 7)
+        if weeks > 5: raise ValueError("calendar: max 5 weeks")
+        top = max(v for _, v in R); hl = set(b.get("highlight") or [str(d) for d, v in R if v == top][:1])
+        rest = [v for d, v in R if str(d) not in hl] or [0]; lo, hi = min(rest), max(rest); h = min(160, (590 - 14 * (weeks - 1)) // weeks)
+        def shade(v):
+            a = (v - lo) / ((hi - lo) or 1); return "rgb(%d,%d,%d)" % tuple(round(p + (q - p) * a) for p, q in ((44, 123), (26, 69), (79, 218)))
+        e = f'<div class="d e" style="height:{h}px"></div>'
+        out = "".join(f'<div class="wd">{x}</div>' for x in ("الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت")) + e * lead
+        for i, (d, v) in enumerate(R):
+            on = str(d) in hl
+            out += (f'<div class="d{" hl" if on else ""}" data-in data-i="{i}" style="height:{h}px{"" if on else ";background:" + shade(v)}"><small>{d.day}</small>'
+                    f'<b data-count="{v}" data-i="{i}"{" style=font-size:32px" if v > 999 or weeks > 4 else ""}>0</b></div>')
+        return f'<div class="cl">{out}{e * (weeks * 7 - lead - len(R))}</div>'
+    if t == "trend":
+        R = b["rows"]; n = len(R); vs = [v for _, v in R]; suf = b.get("suffix", "")
+        if not 4 <= n <= 12: raise ValueError("trend: 4-12 points")
+        lo, hi = min(vs), max(vs); ih, il = vs.index(hi), vs.index(lo); dx = 800 / (n - 1)
+        P = [(round(850 - i * dx, 1), round(500 - 400 * (v - lo) / ((hi - lo) or 1), 1)) for i, v in enumerate(vs)]
+        ln = " ".join(f"{x},{y}" for x, y in P)
+        out = ('<div class="tr"><svg viewBox="0 0 900 640" data-draw="800"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7B45DA" stop-opacity=".55"/>'
+               f'<stop offset="1" stop-color="#7B45DA" stop-opacity="0"/></linearGradient></defs><polygon points="{ln} {P[-1][0]},580 {P[0][0]},580" fill="url(#tg)"/>'
+               f'<polyline points="{ln}" fill="none" stroke="#7B45DA" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg><svg viewBox="0 0 900 640">')
+        for i, (x, y) in enumerate(P):
+            big = hi != lo and i in (ih, il); c = "#5FD3BF" if big and i == ih else "#C9B0FF" if big else "#F2EEFF"
+            below = (big and i == il) or (0 < i < n - 1 and vs[i] < vs[i - 1] and vs[i] < vs[i + 1])
+            out += (f'<g data-in data-i="{i}"><circle cx="{x}" cy="{y}" r="{15 if big else 9}" fill="{c}" stroke="#0D0118" stroke-width="5"/>'
+                    f'<text x="{x}" y="{y + (56 if below else -28)}" text-anchor="middle" font-family="SG" font-weight="700" font-size="{44 if big else 28}" fill="{c}">{vs[i]:,}{suf}</text>'
+                    f'<text x="{x}" y="628" text-anchor="middle" font-family="SG,TS" font-weight="500" font-size="26" fill="#9A8FB5">{H.escape(str(R[i][0]))}</text></g>')
+        return out + '</svg></div>'
+    if t == "myth":
+        v = b["value"]
+        return (f'<div class="mf"><div class="my" data-in data-i="0"><div class="h">{b.get("myth_head", "الانطباع")}</div><p data-strike>{b["myth"]}</p></div>'
+                f'<div class="fa" data-in data-i="1"><div class="h">{b.get("fact_head", "الواقع بالأرقام")}</div>'
+                f'<div class="g" data-count="{v}" data-dec="{num(v)}" data-suf="{b.get("suffix", "")}" data-i="1">0</div><p data-in data-i="2">{b["fact"]}</p></div></div>')
     raise ValueError(t)
 
 def page(spec, ratio, brand):
